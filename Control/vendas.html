@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendas - 3DLabStore</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="img/logo.jpg" alt="3DLabStore">
+        <h2>3DLabStore</h2>
+        <p>Controle de Estoque</p>
+      </div>
+
+      <nav class="menu">
+        <a href="index.html" class="menu-item">
+          <i class="bi bi-speedometer2"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="produtos.html" class="menu-item">
+          <i class="bi bi-box-seam"></i>
+          <span>Produtos</span>
+        </a>
+
+        <a href="estoque.html" class="menu-item">
+          <i class="bi bi-archive"></i>
+          <span>Estoque</span>
+        </a>
+
+        <a href="vendas.html" class="menu-item active">
+          <i class="bi bi-cart3"></i>
+          <span>Vendas</span>
+        </a>
+
+        <a href="custos.html" class="menu-item">
+          <i class="bi bi-currency-dollar"></i>
+          <span>Custos</span>
+        </a>
+
+        <a href="relatorios.html" class="menu-item">
+          <i class="bi bi-bar-chart"></i>
+          <span>Relatórios</span>
+        </a>
+      </nav>
+
+      <div class="estoque-baixo">
+        <h5>
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          Estoque Baixo
+        </h5>
+        <div id="sidebarLowStock"></div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn">
+            <i class="bi bi-list"></i>
+          </button>
+          <h3>Vendas</h3>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-btn">
+            <i class="bi bi-bell"></i>
+          </button>
+
+          <div class="usuario">
+            <img src="img/dany.png" alt="Usuário">
+            <span>Daniela</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="content-page">
+
+        <!-- BLOCO SUPERIOR -->
+        <section class="sales-layout">
+
+          <!-- FORMULÁRIO DE VENDA -->
+          <section class="box">
+            <div class="box-header">
+              <h3>Registrar venda</h3>
+            </div>
+
+            <form id="saleForm" class="sale-form">
+              <div class="form-group">
+                <label for="saleProduct">Produto</label>
+                <select id="saleProduct" required>
+                  <option value="">Selecione um produto</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saleQty">Quantidade</label>
+                <input type="number" id="saleQty" min="1" required>
+              </div>
+
+              <div class="form-group">
+                <label for="saleClient">Cliente</label>
+                <input type="text" id="saleClient" placeholder="Nome do cliente">
+              </div>
+
+              <div class="form-group">
+                <label for="salePayment">Forma de pagamento</label>
+                <select id="salePayment" required>
+                  <option value="Pix">Pix</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                  <option value="Cartão">Cartão</option>
+                  <option value="Transferência">Transferência</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="saleDate">Data da venda</label>
+                <input type="date" id="saleDate" required>
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="saleObs">Observação</label>
+                <textarea id="saleObs" rows="4" placeholder="Opcional"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Salvar venda</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- RESUMO DA VENDA -->
+          <section class="box sale-summary-box">
+            <div class="box-header">
+              <h3>Resumo da venda</h3>
+            </div>
+
+            <div class="sale-summary">
+              <div class="summary-item">
+                <span>Produto</span>
+                <strong id="summaryProduct">-</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Preço unitário</span>
+                <strong id="summaryUnitPrice">R$ 0,00</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Estoque disponível</span>
+                <strong id="summaryStock">0</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Quantidade</span>
+                <strong id="summaryQty">0</strong>
+              </div>
+
+              <div class="summary-item total">
+                <span>Total da venda</span>
+                <strong id="summaryTotal">R$ 0,00</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Estoque após a venda</span>
+                <strong id="summaryAfterSale">0</strong>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- HISTÓRICO -->
+        <section class="box">
+          <div class="box-header">
+            <h3>Histórico de vendas</h3>
+          </div>
+
+          <table class="table-dashboard">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Produto</th>
+                <th>Cliente</th>
+                <th>Qtd</th>
+                <th>Unitário</th>
+                <th>Total</th>
+                <th>Pagamento</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="salesTableBody"></tbody>
+          </table>
+        </section>
+
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/vendas.js"></script>
+</body>
+</html>

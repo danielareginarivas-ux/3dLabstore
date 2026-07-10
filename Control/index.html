@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">    
+<title>Index</title>
+</head>
+<body>
+         <!-- Sidebar -->
+<div class="container-fluid">
+    <div class="row">
+      <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="logo">
+        <img src="img/logo.jpg" alt="3DLabStore">
+        <h2>Controle de Estoque</h2>
+            </div>
+
+    <!-- Menu -->
+    <nav class="menu">
+        <a href="#" class="menu-item active">
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="produtos.html" class="menu-item">
+    <i class="bi bi-box-seam"></i>
+    <span>Produtos</span>
+</a>
+        <a href="estoque.html" class="menu-item">
+            <i class="bi bi-archive"></i>
+            <span>Estoque</span>
+        </a>
+        <a href="vendas.html" class="menu-item">
+            <i class="bi bi-cart3"></i>
+            <span>Vendas</span>
+        </a>
+        <a href="custos.html" class="menu-item">
+            <i class="bi bi-currency-dollar"></i>
+            <span>Custos</span>
+        </a>
+        <a href="relatorios.html" class="menu-item">
+            <i class="bi bi-bar-chart"></i>
+            <span>Relatórios</span>
+        </a>
+    </nav>
+    <!-- Estoque Baixo -->
+    <div class="estoque-baixo">
+    <h5>
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        Estoque Baixo
+    </h5>
+
+    <div id="sidebarLowStock"></div>
+</div>
+</aside>
+<main class="main-content">
+<header class="topbar">
+    <div class="topbar-left">
+
+        <button class="menu-btn">
+            <i class="bi bi-list"></i>
+        </button>
+        <h3>Dashboard</h3>
+    </div>
+
+    <div class="topbar-right">
+        <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input
+                type="text"
+                placeholder="Pesquisar produtos...">
+        </div>
+        <button class="icon-btn">
+            <i class="bi bi-bell"></i>
+        </button>
+
+        <div class="usuario">
+            <img src="img/dany.png" alt="Usuário">
+            <span>Daniela</span>
+        </div>
+    </div>
+</header>
+<section class="cards">
+    <div class="card-dashboard">
+        <div class="icone">
+            <i class="bi bi-cart-check"></i>
+        </div>
+        <div>
+            <h4>Vendas</h4>
+            <h2 id="dashboardSales">R$ 0,00</h2>
+        </div>
+    </div>
+
+    <div class="card-dashboard">
+        <div class="icone green">
+            <i class="bi bi-box-seam"></i>
+        </div>
+        <div>
+            <h4>Produtos</h4>
+            <h2>48</h2>
+        </div>
+    </div>
+
+    <div class="card-dashboard">
+        <div class="icone orange">
+            <i class="bi bi-archive"></i>
+        </div>
+        <div>
+            <h4>Estoque</h4>
+            <h2>230</h2>
+        </div>
+    </div>
+
+    <div class="card-dashboard">
+       <div class="card-dashboard">
+    <div class="icone purple">
+        <i class="bi bi-currency-dollar"></i>
+    </div>
+    <div>
+        <h4>Lucro</h4>
+        <h2 id="dashboardProfit">R$ 0,00</h2>
+    </div>
+</div>
+</section>
+
+<!-- LINHA 1 -->
+<section class="dashboard-grid">
+    <!-- VENDAS POR DIA -->
+    <div class="box large">
+        <div class="box-header">
+            <h3>Vendas por dia</h3>
+            <select id="salesPeriodSelect">
+                <option value="7">Últimos 7 dias</option>
+                <option value="30">Últimos 30 dias</option>
+                <option value="month">Este mês</option>
+            </select>
+        </div>
+
+        <div class="daily-sales-chart" id="dailySalesChart"></div>
+    </div>
+
+    <!-- PRODUTOS MAIS VENDIDOS -->
+    <div class="box">
+        <div class="box-header">
+            <h3>Produtos mais vendidos</h3>
+        </div>
+
+        <div class="top-products-list" id="topProductsList"></div>
+    </div>
+
+    <!-- ESTOQUE BAIXO -->
+    <div class="box">
+        <div class="box-header">
+            <h3>Estoque baixo</h3>
+        </div>
+
+        <table class="table-dashboard">
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Estoque</th>
+                    <th>Mínimo</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="dashboardLowStockTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- LINHA 2 -->
+<section class="dashboard-grid sales-finance-grid">
+    <!-- ÚLTIMAS VENDAS -->
+    <div class="box sales-box">
+        <div class="box-header">
+            <h3>Últimas vendas</h3>
+            <button class="btn-primary" onclick="window.location.href='vendas.html'">
+                Ver todas
+            </button>
+        </div>
+
+        <table class="table-dashboard">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Cliente</th>
+                    <th>Produto</th>
+                    <th>Qtd</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="latestSalesTable"></tbody>
+        </table>
+    </div>
+
+    <!-- LADO DIREITO -->
+    <div class="right-dashboard-column">
+        <!-- RESUMO FINANCEIRO MENOR -->
+        <div class="box finance-box-small">
+            <div class="box-header">
+                <h3>Resumo financeiro</h3>
+            </div>
+
+            <div id="financialChart" class="mini-bar-chart"></div>
+
+            <div class="chart-legend compact-legend">
+                <span><i class="legend-color sales-bg"></i> Vendas</span>
+                <span><i class="legend-color costs-bg"></i> Custos</span>
+                <span><i class="legend-color profit-bg"></i> Lucro</span>
+            </div>
+        </div>
+
+        <!-- CARROSSEL DE PRODUTOS -->
+        <div class="box products-carousel-box">
+    <div class="box-header">
+        <h3>Galeria de produtos</h3>
+    </div>
+
+    <div class="products-carousel-wrapper">
+        <button class="carousel-btn" id="carouselPrev">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <div class="products-carousel photos-only" id="productsCarouselTrack"></div>
+
+        <button class="carousel-btn" id="carouselNext">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
+</div>
+<!-- AÇÕES RÁPIDAS -->
+<section class="quick-actions">
+    <h3>Ações rápidas</h3>
+
+    <div class="actions-grid">
+        <button class="action-card" id="btnQuickProduct">
+            <i class="bi bi-box-seam"></i>
+            <span>Novo produto</span>
+        </button>
+
+        <button class="action-card" id="btnQuickSale">
+            <i class="bi bi-cart-plus"></i>
+            <span>Registrar venda</span>
+        </button>
+
+        <button class="action-card" id="btnQuickCost">
+            <i class="bi bi-currency-dollar"></i>
+            <span>Adicionar custo</span>
+        </button>
+
+        <button class="action-card" id="btnQuickStock">
+            <i class="bi bi-archive"></i>
+            <span>Ver estoque</span>
+        </button>
+
+        <button class="action-card" id="btnQuickRestock">
+            <i class="bi bi-arrow-repeat"></i>
+            <span>Repor estoque</span>
+        </button>
+
+        <button class="action-card" id="btnQuickReports">
+            <i class="bi bi-bar-chart-line"></i>
+            <span>Relatórios</span>
+        </button>
+    </div>
+</section>
+
+</main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
