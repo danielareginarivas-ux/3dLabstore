@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estoque - 3DLabStore</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="logo">
+        <img src="img/logo.jpg" alt="3DLabStore">
+        <h2>3DLabStore</h2>
+        <p>Controle de Estoque</p>
+      </div>
+
+      <nav class="menu">
+        <a href="index.html" class="menu-item">
+          <i class="bi bi-speedometer2"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="produtos.html" class="menu-item">
+          <i class="bi bi-box-seam"></i>
+          <span>Produtos</span>
+        </a>
+
+        <a href="estoque.html" class="menu-item active">
+          <i class="bi bi-archive"></i>
+          <span>Estoque</span>
+        </a>
+
+        <a href="vendas.html" class="menu-item">
+          <i class="bi bi-cart3"></i>
+          <span>Vendas</span>
+        </a>
+
+        <a href="custos.html" class="menu-item">
+          <i class="bi bi-currency-dollar"></i>
+          <span>Custos</span>
+        </a>
+
+        <a href="relatorios.html" class="menu-item">
+          <i class="bi bi-bar-chart"></i>
+          <span>Relatórios</span>
+        </a>
+      </nav>
+
+      <div class="estoque-baixo">
+        <h5>
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          Estoque Baixo
+        </h5>
+        <div id="sidebarLowStock"></div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn">
+            <i class="bi bi-list"></i>
+          </button>
+          <h3>Estoque</h3>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="text" id="searchStock" placeholder="Pesquisar produto no estoque...">
+          </div>
+
+          <button class="icon-btn">
+            <i class="bi bi-bell"></i>
+          </button>
+
+          <div class="usuario">
+            <img id="usuarioAvatar" src="img/dany.png" alt="Usuário">
+            <span id="usuarioNome">Daniela</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="content-page">
+
+        <!-- CARDS DE RESUMO -->
+        <section class="stock-cards">
+          <div class="stock-card">
+            <div class="stock-card-icon blue">
+              <i class="bi bi-box-seam"></i>
+            </div>
+            <div>
+              <p>Total de produtos</p>
+              <h3 id="totalProdutos">0</h3>
+            </div>
+          </div>
+
+          <div class="stock-card">
+            <div class="stock-card-icon green">
+              <i class="bi bi-archive"></i>
+            </div>
+            <div>
+              <p>Itens em estoque</p>
+              <h3 id="totalItensEstoque">0</h3>
+            </div>
+          </div>
+
+          <div class="stock-card">
+            <div class="stock-card-icon orange">
+              <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <div>
+              <p>Produtos com estoque baixo</p>
+              <h3 id="produtosBaixoEstoque">0</h3>
+            </div>
+          </div>
+        </section>
+
+        <!-- TABELA -->
+        <section class="box">
+          <div class="box-header">
+            <h3>Controle de estoque</h3>
+          </div>
+
+          <table class="table-dashboard">
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Estoque atual</th>
+                <th>Estoque mínimo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="stockTableBody"></tbody>
+          </table>
+        </section>
+
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/topbar.js"></script>
+<script src="js/estoque.js"></script>
+</body>
+</html>
